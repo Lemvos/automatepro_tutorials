@@ -35,7 +35,7 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 - `automatepro-io-agent.service` running for the IO examples, and `automatepro-core-driver.service` running for the sensor examples.
 - `colcon` and `rosdep`: `sudo apt install python3-colcon-common-extensions python3-rosdep`.
   If rosdep was never initialized on the unit, run `sudo rosdep init` and `rosdep update` once.
-- A terminal whose `ROS_DOMAIN_ID` matches the AutomatePro services, which read it from `/opt/automatepro/.env`; see [Installation Prompts](https://docs.lemvos.com/automatepro/manual/misc/software-services#installation-prompts).
+- A terminal whose `ROS_DOMAIN_ID` matches the AutomatePro services, which read it from `/etc/opt/automatepro/automatepro.conf`; see [Change the ROS Domain ID](https://docs.lemvos.com/automatepro/manual/misc/software-services#change-the-ros-domain-id).
 
 ## Installation
 
@@ -150,7 +150,7 @@ colcon test-result --verbose
 Check that the terminal and the AutomatePro services use the same ROS domain, and that the service behind the example is running:
 
 ```bash
-grep ROS_DOMAIN_ID /opt/automatepro/.env
+grep ROS_DOMAIN_ID /etc/opt/automatepro/automatepro.conf
 echo $ROS_DOMAIN_ID
 systemctl status automatepro-io-agent.service automatepro-core-driver.service
 ros2 topic list

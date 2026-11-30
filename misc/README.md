@@ -52,7 +52,7 @@ Run a receiver and a sender in separate terminals, from this folder.
 ### CAN
 
 Each CAN program takes the interface name as its only argument.
-On AutomatePro, `automatepro-start-can0.service` brings `can0` up at 500 kbit/s; pass `can0` instead of `vcan0` to use the CAN bus.
+On AutomatePro, `automatepro-can0.service` brings `can0` up at 500 kbit/s; pass `can0` instead of `vcan0` to use the CAN bus.
 To test without a bus, create a virtual interface:
 
 ```bash
