@@ -2,7 +2,7 @@
 Changelog for automatepro_tutorials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1.1.1 (2026-11-30)
+1.1.1 (2026-12-01)
 ------------------
 * Name the AutomatePro software 3.0 paths in the READMEs: the ROS domain in /etc/opt/automatepro/automatepro.conf, its docs section, and automatepro-can0.service
 
