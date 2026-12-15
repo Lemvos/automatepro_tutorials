@@ -12,12 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from automatepro_interfaces.msg import DigitalIn
+from automatepro_interfaces.srv import ReqDigitalIn
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
-from automatepro_interfaces.msg import DigitalIn
-from automatepro_interfaces.srv import ReqDigitalIn
 
 
 class DigitalInSubscriber(Node):
