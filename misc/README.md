@@ -26,7 +26,7 @@ All programs stop on Ctrl+C.
 - Python 3 with `python-can` and `pyserial` for the Python programs:
 
   ```bash
-  pip install python-can pyserial
+  sudo apt install python3-can python3-serial
   ```
 
 - For CAN, a SocketCAN interface: `can0` on AutomatePro, or a virtual `vcan0` for testing, as shown under [CAN](#can).
