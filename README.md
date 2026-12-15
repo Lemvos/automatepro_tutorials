@@ -1,8 +1,8 @@
 # AutomatePro Tutorials
 
-[![ROS 2 Humble](https://img.shields.io/badge/ROS2-Humble-blue.svg)](https://docs.ros.org/en/humble/)
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-blue.svg)](https://docs.ros.org/en/jazzy/)
 
-ROS 2 Humble examples in Python and C++ for the AutomatePro sensors and IO controller.
+ROS 2 Jazzy examples in Python and C++ for the AutomatePro sensors and IO controller.
 The [AutomatePro documentation](https://docs.lemvos.com/automatepro/system-overview) describes the topics and messages they use.
 
 ## Table of Contents
@@ -31,8 +31,8 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 
 ## Prerequisites
 
-- An AutomatePro unit with the AutomatePro software installed, which provides ROS 2 Humble packages including `automatepro_interfaces`.
-- `automatepro-io-agent.service` running for the IO examples, and `automatepro-core-driver.service` running for the sensor examples.
+- An AutomatePro unit with the AutomatePro software installed, which provides ROS 2 Jazzy packages including `automatepro_interfaces`.
+- `automatepro-io-agent.service` running for the IO examples, and the service of the sensor for each sensor example: `automatepro-imu.service` for `imu_node`, `automatepro-gnss-position.service` for `gnss_position_node`, and `automatepro-gnss-heading.service` for `gnss_heading_node`.
 - `colcon` and `rosdep`: `sudo apt install python3-colcon-common-extensions python3-rosdep`.
   If rosdep was never initialized on the unit, run `sudo rosdep init` and `rosdep update` once.
 - A terminal whose `ROS_DOMAIN_ID` matches the AutomatePro services, which read it from `/etc/opt/automatepro/automatepro.conf`; see [Change the ROS Domain ID](https://docs.lemvos.com/automatepro/manual/misc/software-services#change-the-ros-domain-id).
@@ -44,7 +44,7 @@ mkdir -p ~/tutorials_ws/src
 cd ~/tutorials_ws/src
 git clone https://github.com/Lemvos/automatepro_tutorials.git
 cd ~/tutorials_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -y
 colcon build --symlink-install
 ```
@@ -152,7 +152,8 @@ Check that the terminal and the AutomatePro services use the same ROS domain, an
 ```bash
 grep ROS_DOMAIN_ID /etc/opt/automatepro/automatepro.conf
 echo $ROS_DOMAIN_ID
-systemctl status automatepro-io-agent.service automatepro-core-driver.service
+systemctl status automatepro-io-agent.service automatepro-imu.service \
+  automatepro-gnss-position.service automatepro-gnss-heading.service
 ros2 topic list
 ```
 
