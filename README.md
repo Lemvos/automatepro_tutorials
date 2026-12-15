@@ -161,10 +161,22 @@ ros2 topic list
 
 `gnss_position_node` prints only when a GNSS position receiver is connected, and `imu_node` prints magnetic field data only when the IMU driver publishes it.
 
+After a restart of `automatepro-io-agent.service` alone, the IO controller sends no data until it restarts as well.
+Restart it with the start-up service below while the agent is running.
+
+> [!WARNING]
+> This command also releases the emergency stop, so outputs can become active.
+> Make sure that nobody is in the way of anything the unit drives before you run it.
+
+```bash
+sudo systemctl restart automatepro-io-startup.service
+```
+
 ### An output example logs "off command not delivered"
 
 The node found no subscriber on its command topic when it stopped, so the IO controller did not receive the off command and the output state is unknown.
-Fix the `ROS_DOMAIN_ID` or start `automatepro-io-agent.service`, then run the example again and stop it with Ctrl+C.
+Fix the `ROS_DOMAIN_ID`, or start `automatepro-io-agent.service` and then restart the IO controller as described in [An example prints nothing](#an-example-prints-nothing), which also releases the emergency stop.
+Then run the example again and stop it with Ctrl+C.
 
 ### `digital_in_node` prints only once
 
