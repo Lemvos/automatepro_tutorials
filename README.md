@@ -36,6 +36,8 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 - `colcon` and `rosdep`: `sudo apt install python3-colcon-common-extensions python3-rosdep`.
   If rosdep was never initialized on the unit, run `sudo rosdep init` and `rosdep update` once.
 - A terminal whose `ROS_DOMAIN_ID` matches the AutomatePro services, which read it from `/etc/opt/automatepro/automatepro.conf`; see [Change the ROS Domain ID](https://docs.lemvos.com/automatepro/manual/misc/software-services#change-the-ros-domain-id).
+- `export ROS_PYTHON_CHECK_FIELDS=1` in that terminal for the Python examples: without it, ROS 2 Jazzy does not check the values in Python messages and sends a duty cycle of 300 as 44.
+  The setting concerns Python only and has no effect on the C++ examples.
 
 ## Installation
 
