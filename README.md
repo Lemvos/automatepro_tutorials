@@ -42,7 +42,7 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 ```bash
 mkdir -p ~/tutorials_ws/src
 cd ~/tutorials_ws/src
-git clone https://github.com/Lemvos/automatepro_tutorials.git
+git clone -b humble https://github.com/Lemvos/automatepro_tutorials.git
 cd ~/tutorials_ws
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -y
