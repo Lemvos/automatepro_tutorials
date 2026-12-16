@@ -41,6 +41,8 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 
 ## Installation
 
+On a unit with ROS 2 Humble, clone the `humble` branch with `git clone -b humble https://github.com/Lemvos/automatepro_tutorials.git` and follow the README there, using this command in place of its `git clone` line.
+
 ```bash
 mkdir -p ~/tutorials_ws/src
 cd ~/tutorials_ws/src

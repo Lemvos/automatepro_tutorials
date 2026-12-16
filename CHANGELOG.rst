@@ -4,7 +4,7 @@ Changelog for automatepro_tutorials
 
 2.0.0 (2026-12-15)
 ------------------
-* Move both packages to ROS 2 Jazzy on Ubuntu 24.04. Version 1.1.1 is the last one for ROS 2 Humble. The executables, topics, messages, and QoS settings of the examples are unchanged
+* Move both packages to ROS 2 Jazzy on Ubuntu 24.04. Version 1.1.1, kept on the branch humble, is the last one for ROS 2 Humble. The executables, topics, messages, and QoS settings of the examples are unchanged
 * Name one service per sensor in the README instead of automatepro-core-driver.service: automatepro-imu.service, automatepro-gnss-position.service, and automatepro-gnss-heading.service
 * Ask for ROS_PYTHON_CHECK_FIELDS=1 in the README for the Python examples: without it, ROS 2 Jazzy does not check the values in Python messages and sends a duty cycle of 300 as 44
 * Install python3-can and python3-serial with apt for the CAN and RS485 examples, because Ubuntu 24.04 does not let pip install into the system Python
