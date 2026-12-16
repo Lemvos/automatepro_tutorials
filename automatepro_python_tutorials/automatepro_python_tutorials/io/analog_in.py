@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from automatepro_interfaces.msg import AnalogIn
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from automatepro_interfaces.msg import AnalogIn
 
 LOG_PERIOD_S = 1.0
 

@@ -1,8 +1,8 @@
 # AutomatePro Tutorials
 
-[![ROS 2 Humble](https://img.shields.io/badge/ROS2-Humble-blue.svg)](https://docs.ros.org/en/humble/)
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-blue.svg)](https://docs.ros.org/en/jazzy/)
 
-ROS 2 Humble examples in Python and C++ for the AutomatePro sensors and IO controller.
+ROS 2 Jazzy examples in Python and C++ for the AutomatePro sensors and IO controller.
 The [AutomatePro documentation](https://docs.lemvos.com/automatepro/system-overview) describes the topics and messages they use.
 
 ## Table of Contents
@@ -31,20 +31,24 @@ Six examples print sensor, input, or diagnostic data, and three switch an IO con
 
 ## Prerequisites
 
-- An AutomatePro unit with the AutomatePro software installed, which provides ROS 2 Humble packages including `automatepro_interfaces`.
-- `automatepro-io-agent.service` running for the IO examples, and `automatepro-core-driver.service` running for the sensor examples.
+- An AutomatePro unit with the AutomatePro software installed, which provides ROS 2 Jazzy packages including `automatepro_interfaces`.
+- `automatepro-io-agent.service` running for the IO examples, and the service of the sensor for each sensor example: `automatepro-imu.service` for `imu_node`, `automatepro-gnss-position.service` for `gnss_position_node`, and `automatepro-gnss-heading.service` for `gnss_heading_node`.
 - `colcon` and `rosdep`: `sudo apt install python3-colcon-common-extensions python3-rosdep`.
   If rosdep was never initialized on the unit, run `sudo rosdep init` and `rosdep update` once.
 - A terminal whose `ROS_DOMAIN_ID` matches the AutomatePro services, which read it from `/etc/opt/automatepro/automatepro.conf`; see [Change the ROS Domain ID](https://docs.lemvos.com/automatepro/manual/misc/software-services#change-the-ros-domain-id).
+- `export ROS_PYTHON_CHECK_FIELDS=1` in that terminal for the Python examples: without it, ROS 2 Jazzy does not check the values in Python messages and sends a duty cycle of 300 as 44.
+  The setting concerns Python only and has no effect on the C++ examples.
 
 ## Installation
+
+On a unit with ROS 2 Humble, clone the `humble` branch with `git clone -b humble https://github.com/Lemvos/automatepro_tutorials.git` and follow the README there.
 
 ```bash
 mkdir -p ~/tutorials_ws/src
 cd ~/tutorials_ws/src
 git clone https://github.com/Lemvos/automatepro_tutorials.git
 cd ~/tutorials_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -y
 colcon build --symlink-install
 ```
@@ -152,16 +156,29 @@ Check that the terminal and the AutomatePro services use the same ROS domain, an
 ```bash
 grep ROS_DOMAIN_ID /etc/opt/automatepro/automatepro.conf
 echo $ROS_DOMAIN_ID
-systemctl status automatepro-io-agent.service automatepro-core-driver.service
+systemctl status automatepro-io-agent.service automatepro-imu.service \
+  automatepro-gnss-position.service automatepro-gnss-heading.service
 ros2 topic list
 ```
 
 `gnss_position_node` prints only when a GNSS position receiver is connected, and `imu_node` prints magnetic field data only when the IMU driver publishes it.
 
+After a restart of `automatepro-io-agent.service` alone, the IO controller sends no data until it restarts as well.
+Restart it with the start-up service below while the agent is running.
+
+> [!WARNING]
+> This command also releases the emergency stop, so outputs can become active.
+> Make sure that nobody is in the way of anything the unit drives before you run it.
+
+```bash
+sudo systemctl restart automatepro-io-startup.service
+```
+
 ### An output example logs "off command not delivered"
 
 The node found no subscriber on its command topic when it stopped, so the IO controller did not receive the off command and the output state is unknown.
-Fix the `ROS_DOMAIN_ID` or start `automatepro-io-agent.service`, then run the example again and stop it with Ctrl+C.
+Fix the `ROS_DOMAIN_ID`, or start `automatepro-io-agent.service` and then restart the IO controller as described in [An example prints nothing](#an-example-prints-nothing), which also releases the emergency stop.
+Then run the example again and stop it with Ctrl+C.
 
 ### `digital_in_node` prints only once
 

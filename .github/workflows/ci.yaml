@@ -1,0 +1,99 @@
+name: CI
+
+# Builds both packages and runs their tests, which are the ament linters. The
+# examples themselves are not run here: they need an AutomatePro unit.
+#
+# Every job runs on a GitHub-hosted runner, because the repository is public and
+# a pull request from a fork must not run its code on a Lemvos machine.
+on:
+  pull_request:
+  workflow_dispatch:
+
+# Supersede an in-progress run when a pull request is pushed again.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The checks only read the repository.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: ros:jazzy-ros-base-noble@sha256:c7f97b40c5f31c00622bad14535a1fda6cc4d650f3c4c1b21e898cb68e68f75c
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: src/automatepro_tutorials
+          persist-credentials: false
+
+      # Built from source, because its Debian package is only in the private
+      # Lemvos apt repository, and a pull request from a fork gets no secrets.
+      - name: Checkout automatepro_interfaces
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: Lemvos/automatepro_interfaces
+          path: src/automatepro_interfaces
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          apt-get update
+          rosdep update
+          rosdep install --from-paths src --ignore-src -y
+
+      # -u is off while sourcing: the ROS setup files read unset variables.
+      - name: Build
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          colcon build --symlink-install
+
+      - name: Run the linters
+        run: |
+          set -eo pipefail
+          source install/setup.bash
+          set -u
+          colcon test --return-code-on-test-failure \
+            --packages-select automatepro_cpp_tutorials automatepro_python_tutorials
+
+      # Always, so a failing linter still prints what it found.
+      - name: Show the test results
+        if: always()
+        run: colcon test-result --verbose
+
+  # The check the master ruleset requires. Skipped counts as passed, so a job
+  # skipped on purpose does not block; a job skipped because one it needs
+  # failed is caught through that failure. Add a new job to its needs rather
+  # than editing the ruleset.
+  all-green:
+    if: always()
+    needs: [build-and-lint]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every check to have passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          echo "Results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            case "${result}" in
+              success | skipped) ;;
+              *)
+                echo "::error::A required check ended as ${result}."
+                exit 1
+                ;;
+            esac
+          done

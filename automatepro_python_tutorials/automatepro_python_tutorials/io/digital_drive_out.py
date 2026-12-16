@@ -14,11 +14,11 @@
 
 import signal
 
+from automatepro_interfaces.msg import DigitalDriveOut
 import rclpy
 from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
-from automatepro_interfaces.msg import DigitalDriveOut
 
 
 class DigitalDriveOutPublisher(Node):
